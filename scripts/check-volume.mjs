@@ -4,9 +4,9 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { VOLUME_IDS, dataFileUrl } from './volume.mjs';
 
-const id = process.argv[2] ?? '1';
+const id = process.argv[2] ?? '4';
 if (!VOLUME_IDS.includes(id)) {
-  console.error('사용법: node scripts/check-volume.mjs <1|2|3>');
+  console.error('사용법: node scripts/check-volume.mjs <4|5|6>');
   process.exit(2);
 }
 const data = await import(dataFileUrl(id).href);

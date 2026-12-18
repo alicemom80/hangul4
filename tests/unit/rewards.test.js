@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import { finishActivity } from '../../src/app/rewards.js';
 import { DEFAULT_PROGRESS, freezeProgress } from '../../src/storage/progress.js';
-import { STICKERS } from '../../src/data/zoo1.js';
+import { STICKERS } from '../../src/data/zoo4.js';
 
 const base = (change = {}) => freezeProgress({ ...DEFAULT_PROGRESS, day: '2026-10-21', ...change });
 

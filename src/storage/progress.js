@@ -3,6 +3,10 @@
 import { VOLUME } from '@권자료';
 
 export const STORAGE_KEY = VOLUME.storageKey; // 권마다 다른 키 (1권은 'hangul-consonant-vol1')
+// 자음편·모음편 묶음 앱은 놀이 시간을 묶음 전체가 하나로 센다 (권을 바꿔도 하루 제한을 다시 받지 못하게). 한 권짜리 앱은 없다.
+export const TIME_KEY = VOLUME.timeKey ?? null;
+const TIME_FIELDS = ['limitMin', 'day', 'usedMs', 'bonusMs'];
+const pickTime = (p) => Object.fromEntries(TIME_FIELDS.filter((k) => k in p).map((k) => [k, p[k]]));
 
 /** 안쪽 목록까지 얼려서(바꿀 수 없게) 돌려준다. */
 export const freezeProgress = (p) =>
@@ -39,9 +43,9 @@ function sanitize(saved) {
 
 const defaultsFor = (today) => ({ ...DEFAULT_PROGRESS, stickers: [], done: {}, day: today });
 
-function readRaw(storage) {
+function readRaw(storage, key = STORAGE_KEY) {
   try {
-    return storage.getItem(STORAGE_KEY);
+    return storage.getItem(key);
   } catch (error) {
     console.warn('[progress] 저장소를 읽을 수 없어 기본값을 씁니다.', error);
     return null;
@@ -61,7 +65,10 @@ function parse(raw) {
 
 export function createProgressStore(storage = globalThis.localStorage) {
   function load(today) {
-    const saved = storage ? parse(readRaw(storage)) : null;
+    const own = storage ? parse(readRaw(storage)) : null;
+    const shared = storage && TIME_KEY ? parse(readRaw(storage, TIME_KEY)) : null;
+    // 묶음 앱: 시간 칸은 묶음 기록이 있으면 그것을 쓴다 (처음 한 번은 이 권의 예전 기록)
+    const saved = own || shared ? { ...(own ?? {}), ...pickTime(shared ?? {}) } : null;
     if (!saved) return defaultsFor(today);
 
     const clean = sanitize(saved);
@@ -74,6 +81,7 @@ export function createProgressStore(storage = globalThis.localStorage) {
     if (!storage) return false;
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      if (TIME_KEY) storage.setItem(TIME_KEY, JSON.stringify(pickTime(progress)));
       return true;
     } catch (error) {
       console.warn('[progress] 기록을 저장하지 못했습니다.', error);

@@ -1,8 +1,5 @@
-// 1·2·3권 자료가 같은 틀을 지키는지, 권을 나누는 계산이 맞는지 확인한다.
+// 모음편 1·2·3권 자료가 같은 틀을 지키는지, 권을 나누는 계산이 맞는지 확인한다.
 import { describe, test, expect } from 'vitest';
-import * as vol1 from '../../src/data/zoo1.js';
-import * as vol2 from '../../src/data/zoo2.js';
-import * as vol3 from '../../src/data/zoo3.js';
 import * as vol4 from '../../src/data/zoo4.js';
 import * as vol5 from '../../src/data/zoo5.js';
 import * as vol6 from '../../src/data/zoo6.js';
@@ -11,8 +8,7 @@ import { splitEven } from '../../src/games/tag.js';
 import { artUrl } from '../../src/art/registry.js';
 import { existsSync } from 'node:fs';
 
-const VOLUMES = [['1권', vol1, 6], ['2권', vol2, 6], ['3권', vol3, 7], ['모음 1권', vol4, 6], ['모음 2권', vol5, 6], ['모음 3권', vol6, 6]];
-const CONSONANT = [vol1, vol2, vol3]; // 자음편 1~3권 (모음편은 스티커북·배경이 따로라 서로 겹쳐도 된다)
+const VOLUMES = [['모음 1권', vol4, 6], ['모음 2권', vol5, 6], ['모음 3권', vol6, 6]];
 
 describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
   test(`동물 ${count}마리, 절·장면 수가 같고 key 가 겹치지 않는다`, () => {
@@ -74,8 +70,8 @@ test('권마다 저장 키·노래 파일이 서로 다르다 (기록이 섞이�
   ['storageKey', 'songFile'].forEach((k) => expect(new Set(vols.map((v) => v[k])).size).toBe(vols.length));
 });
 
-test('자음편 1~3권은 노래 배경도 서로 다르다', () => {
-  expect(new Set(CONSONANT.map((v) => v.VOLUME.songBg)).size).toBe(3);
+test('모음편 1~3권은 노래 배경도 서로 다르다', () => {
+  expect(new Set(VOLUMES.map(([, v]) => v.VOLUME.songBg)).size).toBe(3);
 });
 
 test('모든 권의 동물 key 가 서로 겹치지 않는다 (그림 파일 이름이 겹치지 않게)', () => {
@@ -85,7 +81,7 @@ test('모든 권의 동물 key 가 서로 겹치지 않는다 (그림 파일 이
 });
 
 test('놀이 배경 그림 이름이 모두 그림 목록에 있다 (목록이 잘못 줄어들지 않게)', () => {
-  ['savanna-base', 'night-base', 'menu-bg', 'puzzle-bg', 'sound-bg', 'clap-bg', 'match-bg', 'tag-bg', vol1.VOLUME.songBg]
+  ['savanna-base', 'night-base', 'menu-bg', 'puzzle-bg', 'sound-bg', 'clap-bg', 'match-bg', 'tag-bg', vol4.VOLUME.songBg]
     .forEach((name) => expect(() => artUrl('background', name), name).not.toThrow());
 });
 
@@ -126,15 +122,8 @@ describe('스티커 동물 (이 권 동물 + 덤)', () => {
     });
   });
 
-  test('자음편 1·2·3권 스티커가 서로 겹치지 않는다 (같은 동물이 두 권에 들어가지 않게)', () => {
-    const all = CONSONANT.flatMap(stickersOf);
-    expect(new Set(all).size).toBe(all.length);
-  });
-
-  test('권마다 30마리 이상이고, 자음편 세 권은 서로 비슷한 수로 나뉜다', () => {
+  test('권마다 30마리 이상이다', () => {
     VOLUMES.forEach(([, v]) => expect(v.STICKERS.length).toBeGreaterThanOrEqual(30));
-    const sizes = CONSONANT.map((v) => v.STICKERS.length);
-    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(2);
   });
 
   test('스티커마다 그림 파일(public/images/characters/<key>.webp)이 있다', () => {

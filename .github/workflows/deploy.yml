@@ -37,11 +37,11 @@ jobs:
         working-directory: app
       - run: npm test
         working-directory: app
-      # 몇 권을 만들지: 저장소 Settings → Secrets and variables → Actions → Variables 의 VOLUME (2 또는 3). 없으면 1권.
+      # 모음편 1·2·3권을 한 앱으로 만든다 (시작 화면 뒤 지도에서 권 고르기). 한 권씩 만들려면 GROUP 대신 VOLUME 을 쓴다.
       - run: npm run build
         working-directory: app
         env:
-          VOLUME: ${{ vars.VOLUME || '1' }}
+          GROUP: vowel
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

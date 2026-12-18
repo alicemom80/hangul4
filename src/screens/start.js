@@ -3,6 +3,7 @@ import { h, art, roundButton } from '@공통/widgets/dom.js';
 import { ANIMALS, VOLUME } from '@권자료';
 import { GREETING } from '../audio/script.js';
 import { openInDefaultBrowser } from '../app/inapp.js';
+import { GROUP } from '../app/group.js';
 import { playIntro, preloadIntro } from './intro.js';
 
 const GREETING_DELAY_MS = 800; // 영상이 사라지고 효과음이 울린 뒤에 인사
@@ -13,7 +14,7 @@ const MOVE_WAIT_MS = 1500; // 기본 브라우저가 열렸다면 이 안에 이
  * 아이폰처럼 지원하지 않거나 이미 홈 화면 앱으로 열었으면 그냥 넘어간다.
  * 전체 화면은 누르는 순간에만 요청할 수 있어서 ▶에서 한다. 컴퓨터에서도 똑같이 전체 화면이 된다.
  */
-function enterFullscreen() {
+export function enterFullscreen() {
   const page = document.documentElement;
   const request = page.requestFullscreen ?? page.webkitRequestFullscreen;
   if (!request || document.fullscreenElement || document.webkitFullscreenElement) return;
@@ -44,7 +45,7 @@ export const startScreen = {
       app.startSound();
       // ▶ 를 누르면 오프닝 영상이 나오고, 끝나면 놀이 고르기로 넘어간다
       playIntro(() => {
-        app.go('menu');
+        app.go(GROUP ? 'map' : 'menu'); // 묶음 앱은 먼저 권을 고른다
         setTimeout(() => app.say(GREETING), GREETING_DELAY_MS);
       });
     };
@@ -64,7 +65,7 @@ export const startScreen = {
       ...FLOATERS.map(([ch, x, y, size, color, delay]) =>
         h('span', { class: 'floater', 'aria-hidden': 'true', style: `left:${x}%;top:${y}%;font-size:calc(${size}cqh * var(--ts, 1));color:${color};animation-delay:${delay}s` }, ch)),
       art('character', 'elephant-wave', { class: 'hero', alt: '코끼리' }),
-      h('h1', {}, VOLUME.title, h('small', {}, VOLUME.subtitle)),
+      h('h1', {}, VOLUME.title, h('small', {}, VOLUME.groupSubtitle ?? VOLUME.subtitle)),
       roundButton('play', '시작', start),
       h('div', { class: 'credit above', 'aria-hidden': 'true' }, h('i', { class: 'igicon' }), 'instagram ', h('b', {}, '@alicemom80')),
       h('div', { class: 'copyright', 'aria-hidden': 'true' }, '© 2026 alicemom80. All rights reserved.'),

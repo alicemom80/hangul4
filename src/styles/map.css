@@ -1,0 +1,25 @@
+/* 권 고르기 지도 (자리는 screens/map.js 가 그림 위치에 맞춰 px 로 정한다) */
+.map-field {
+  position: absolute;
+  inset: 0;
+}
+/* 그림이 화면을 꽉 채우고, 투명한 누르기 칸이 푯말 위에 올라간다 */
+.map-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.map-hit {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 4cqh;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-hit.here {
+  box-shadow: 0 0 0 0.9cqh rgba(255, 211, 77, 0.95);
+}

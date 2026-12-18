@@ -2,6 +2,7 @@
 import { h, art } from '@공통/widgets/dom.js';
 import { ACTIVITIES } from '@권자료';
 import { MENU_ASK } from '../audio/script.js';
+import { GROUP } from '../app/group.js';
 
 const IMAGE = { w: 1536, h: 1024 };
 const HAS_TABLE = ACTIVITIES.some((a) => a.key === 'combine');
@@ -47,6 +48,7 @@ export const menuScreen = {
       );
     });
     root.append(h('div', { class: 'menu-grid' }, ...cards));
+    if (GROUP) app.bar.setBack(() => app.go('map'), '지도로'); // 묶음 앱: 다른 권을 고르러 지도로
     // 덤: 가나다 표 (글자 합치기 권에만 있다. menu-table 그림도 그 권에만 등록되어 있다)
     if (HAS_TABLE) {
       root.append(h('button', { class: 'menu-bonus press', 'aria-label': '가나다 표', onclick: () => { app.sfx.pop(); app.go('table'); } },

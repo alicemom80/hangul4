@@ -3,7 +3,8 @@ import { describe, test, expect } from 'vitest';
 import { STAGES, NAME_OF, DIR_OF, ROUNDS_TOTAL, buildRounds, lettersOf } from '../../src/data/vowelPath.js';
 import * as S from '../../src/audio/script.js';
 import { ACTIVITIES, ACTIVITY_KEYS } from '../../src/data/zoo4.js';
-import { ACTIVITY_KEYS as CONSONANT_KEYS } from '../../src/data/zoo1.js';
+// 자음편(한글-자음편 폴더)의 놀이 이름과 같은 틀을 지키는지 본다
+const CONSONANT_KEYS = ['song', 'puzzle', 'sound', 'clap', 'match', 'tag', 'write', 'blank'];
 
 describe('모음 길 찾기 자료', () => {
   test('기준 막대마다 짧은 막대를 붙이는 두 자리가 있고, 6개 모음이 한 번씩 나온다', () => {

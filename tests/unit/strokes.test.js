@@ -1,15 +1,12 @@
 import { describe, test, expect } from 'vitest';
 import { STROKES, strokesOf } from '../../src/data/strokes.js';
-import { ANIMALS as ANIMALS1 } from '../../src/data/zoo1.js';
-import { ANIMALS as ANIMALS2 } from '../../src/data/zoo2.js';
-import { ANIMALS as ANIMALS3 } from '../../src/data/zoo3.js';
 import { ANIMALS as ANIMALS4 } from '../../src/data/zoo4.js';
 import { ANIMALS as ANIMALS5 } from '../../src/data/zoo5.js';
 import { buildPath } from '../../src/games/lineTrace.js';
 
 describe('자음·모음 획 자료', () => {
   test('모든 권 동물의 글자(자음·모음)가 있고, 획마다 점이 2개 이상이며 길이가 있다', () => {
-    [...ANIMALS1, ...ANIMALS2, ...ANIMALS3, ...ANIMALS4, ...ANIMALS5].forEach((a) => {
+    [...ANIMALS4, ...ANIMALS5].forEach((a) => {
       const strokes = strokesOf(a.letter);
       expect(strokes.length, a.letter).toBeGreaterThan(0);
       strokes.forEach((s) => expect(buildPath(s).length, a.letter).toBeGreaterThan(10));

@@ -21,7 +21,7 @@ for (const g of groups) {
   linesOf(g).forEach((l) => out.push(`| ${l.id}.mp3 | ${cell(l.text)} |`));
 }
 mkdirSync(new URL('../docs/', import.meta.url), { recursive: true });
-// 1권은 '음성 목록.md', 2·3권은 '음성 목록-2권.md' 처럼 따로 만든다 (VOLUME 환경변수)
-const suffix = volumeId() === '1' ? '' : `-${volumeId()}권`;
+// '음성 목록-4권.md' 처럼 권마다 따로 만든다 (VOLUME 환경변수)
+const suffix = `-${volumeId()}권`;
 writeFileSync(new URL(`../docs/음성 목록${suffix}.md`, import.meta.url), `${out.join('\n')}\n`);
 console.log(`[voice] 음성 목록을 만들었어요 (${VOICE_LINES.length}문장).`);

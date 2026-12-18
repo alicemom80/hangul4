@@ -17,6 +17,7 @@ const IS_SYLLABLE = VOLUME.kind === 'syllable';
 const BACKGROUNDS = [...new Set([
   'savanna-base', 'night-base', // 시작·보상·스티커북 / 잠금 화면
   VOLUME.songBg, // 노래 배경은 권마다 다르다 (song-bg, song-bg-2, song-bg-3)
+  ...(VOLUME.mapBg ? [VOLUME.mapBg] : []), // 자음편·모음편 묶음 앱의 권 고르기 지도
   'menu-bg', 'puzzle-bg', 'sound-bg', 'clap-bg', 'match-bg', 'tag-bg',
   ...(IS_SYLLABLE ? ['stream-bg'] : []), // 징검다리 개울
 ])];
